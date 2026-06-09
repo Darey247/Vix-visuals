@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vix Visuals — Your Vision, Our Art</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+            'space': ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            'vix': {
+              50: '#f0f0ff',
+              100: '#e0dfff',
+              200: '#c4bfff',
+              300: '#a08fff',
+              400: '#7b5aff',
+              500: '#6c3aff',
+              600: '#5a1ef7',
+              700: '#4a14e0',
+              800: '#3d12b5',
+              900: '#331294',
+              950: '#1c0754',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'slide-up': 'slideUp 0.8s ease-out forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(108, 58, 255, 0.4)' },
+              '100%': { boxShadow: '0 0 40px rgba(108, 58, 255, 0.8)' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #0a0a0f; color: #e8e8ed; }
+    .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #6c3aff; border-radius: 10px; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #a08fff 0%, #6c3aff 40%, #5a1ef7 70%, #c4bfff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glowing border */
+    .glow-border {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #6c3aff, #a08fff, #6c3aff);
+      z-index: -1;
+      opacity: 0.5;
+      transition: opacity 0.4s;
+    }
+    .glow-border:hover::before { opacity: 1; }
+
+    /* Card hover */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(108, 58, 255, 0.25);
+    }
+
+    /* Grid background */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(108, 58, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 58, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Video card overlay */
+    .video-overlay {
+      background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.2) 60%, transparent 100%);
+    }
+
+    /* Playing animation */
+    .playing-bar {
+      animation: playBar 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes playBar {
+      0% { height: 8px; }
+      100% { height: 24px; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- NAVIGATION -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-vix-400 to-vix-700 flex items-center justify-center text-white font-bold text-lg font-space shadow-lg shadow-vix-700/30 group-hover:shadow-vix-500/50 transition-all duration-300">
+            V
+          </div>
+          <span class="text-white font-space font-bold text-xl tracking-tight">
+            VIX <span class="text-vix-400">VISUALS</span>
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium">Services</a>
+          <a href="#portfolio" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium">Portfolio</a>
+          <a href="#process" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium">Process</a>
+          <a href="#contact" class="px-5 py-2.5 bg-vix-600 hover:bg-vix-500 text-white rounded-full text-sm font-semibold transition-all duration-300 shadow-lg shadow-vix-700/30 hover:shadow-vix-500/50">
+            Start a Project
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-[#0a0a0f]/95 backdrop-blur-xl border-t border-white/5">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#services" class="block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-all">Services</a>
+        <a href="#portfolio" class="block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-all">Portfolio</a>
+        <a href="#process" class="block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-all">Process</a>
+        <a href="#contact" class="block px-4 py-3 bg-vix-600 text-white rounded-xl text-center font-semibold">Start a Project</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <!-- Animated background blobs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-40 -right-40 w-96 h-96 bg-vix-600/20 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-vix-400/15 rounded-full blur-3xl" style="animation: float 8s ease-in-out infinite 1s;"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-vix-500/10 rounded-full blur-3xl" style="animation: float 5s ease-in-out infinite 0.5s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-vix-500/30 bg-vix-500/5 mb-8 animate-slide-up">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-sm text-vix-300 font-medium">Available for new projects</span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-space font-bold leading-[1.05] mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+        <span class="gradient-text">Your Vision,</span><br>
+        <span class="text-white">Our Art.</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up" style="animation-delay: 0.2s;">
+        We transform ideas into stunning visuals. From brand identities to AI-powered video production — Vix Visuals brings your creative vision to life.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.3s;">
+        <a href="#portfolio" class="px-8 py-4 bg-vix-600 hover:bg-vix-500 text-white rounded-full font-semibold text-lg transition-all duration-300 shadow-xl shadow-vix-700/30 hover:shadow-vix-500/50 hover:-translate-y-1">
+          View Our Work
+          <i data-lucide="arrow-right" class="inline w-5 h-5 ml-2 -rotate-45"></i>
+        </a>
+        <a href="#contact" class="px-8 py-4 border border-white/20 hover:border-white/40 text-white rounded-full font-semibold text-lg transition-all duration-300 hover:bg-white/5 hover:-translate-y-1">
+          Get in Touch
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.4s;">
+        <div class="text-center p-4">
+          <div class="text-3xl sm:text-4xl font-space font-bold text-white">150+</div>
+          <div class="text-sm text-gray-500 mt-1">Projects Delivered</div>
+        </div>
+        <div class="text-center p-4">
+          <div class="text-3xl sm:text-4xl font-space font-bold text-white">50+</div>
+          <div class="text-sm text-gray-500 mt-1">Happy Clients</div>
+        </div>
+        <div class="text-center p-4">
+          <div class="text-3xl sm:text-4xl font-space font-bold text-white">3+</div>
+          <div class="text-sm text-gray-500 mt-1">Years Exp.</div>
+        </div>
+        <div class="text-center p-4">
+          <div class="text-3xl sm:text-4xl font-space font-bold text-white">∞</div>
+          <div class="text-sm text-gray-500 mt-1">Creativity</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-xs text-gray-500">Scroll</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="text-vix-400 font-semibold text-sm tracking-widest uppercase">What We Do</span>
+        <h2 class="text-4xl sm:text-5xl font-space font-bold text-white mt-3 mb-4">Our Creative Services</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">End-to-end creative solutions tailored to make your brand stand out in the digital landscape.</p>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Graphic Design -->
+        <div class="group relative bg-[#111118] rounded-2xl p-8 border border-white/5 card-hover cursor-pointer glow-border">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-vix-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-vix-600/20 flex items-center justify-center mb-6 group-hover:bg-vix-600/30 transition-all duration-300">
+              <i data-lucide="palette" class="w-7 h-7 text-vix-400"></i>
+            </div>
+            <h3 class="text-xl font-space font-bold text-white mb-3">Graphic Design</h3>
+            <p class="text-gray-400 leading-relaxed mb-6">Stunning visual designs that capture attention and communicate your message effectively across all mediums.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Social Media Graphics
+              </li>
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Print & Digital Collateral
+              </li>
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Marketing Materials
+              </li>
+            </ul>
+            <span class="text-vix-400 font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Logo Design -->
+        <div class="group relative bg-[#111118] rounded-2xl p-8 border border-white/5 card-hover cursor-pointer glow-border">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-vix-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-vix-600/20 flex items-center justify-center mb-6 group-hover:bg-vix-600/30 transition-all duration-300">
+              <i data-lucide="sparkles" class="w-7 h-7 text-vix-400"></i>
+            </div>
+            <h3 class="text-xl font-space font-bold text-white mb-3">Logo Design</h3>
+            <p class="text-gray-400 leading-relaxed mb-6">Memorable brand marks that tell your story and leave a lasting impression on your audience.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Brand Identity Systems
+              </li>
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Custom Logo Marks
+              </li>
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Brand Guidelines
+              </li>
+            </ul>
+            <span class="text-vix-400 font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- AI Video Generation -->
+        <div class="group relative bg-[#111118] rounded-2xl p-8 border border-white/5 card-hover cursor-pointer glow-border">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-vix-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-vix-600/20 flex items-center justify-center mb-6 group-hover:bg-vix-600/30 transition-all duration-300">
+              <i data-lucide="video" class="w-7 h-7 text-vix-400"></i>
+            </div>
+            <h3 class="text-xl font-space font-bold text-white mb-3">AI Video Generation</h3>
+            <p class="text-gray-400 leading-relaxed mb-6">Cutting-edge AI-powered video content that pushes creative boundaries and delivers stunning results.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> AI-Generated Animations
+              </li>
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Promotional Videos
+              </li>
+              <li class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-vix-400"></i> Motion Graphics
+              </li>
+            </ul>
+            <span class="text-vix-400 font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO / SHOWCASE SECTION -->
+  <section id="portfolio" class="py-24 relative bg-[#0c0c14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="text-vix-400 font-semibold text-sm tracking-widest uppercase">Our Work</span>
+        <h2 class="text-4xl sm:text-5xl font-space font-bold text-white mt-3 mb-4">Featured Projects</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">A curated selection of our finest work across graphic design, branding, and AI video production.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <button class="filter-btn active px-6 py-2.5 rounded-full bg-vix-600 text-white font-medium text-sm transition-all duration-300" data-filter="all">All Work</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-gray-300 hover:text-white hover:border-white/30 font-medium text-sm transition-all duration-300" data-filter="graphic">Graphic Design</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-gray-300 hover:text-white hover:border-white/30 font-medium text-sm transition-all duration-300" data-filter="logo">Logo Design</button>
+        <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-gray-300 hover:text-white hover:border-white/30 font-medium text-sm transition-all duration-300" data-filter="video">AI Video</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+        <!-- Graphic 1 -->
+        <div class="portfolio-item group relative rounded-2xl overflow-hidden cursor-pointer card-hover" data-category="graphic">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="http://static.photos/graphic/640x360/12" alt="Brand Poster Design" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+            <div>
+              <span class="text-xs text-vix-400 font-medium">Graphic Design</span>
+              <h4 class="text-white font-space font-semibold text-lg mt-1">Urban Brand Poster Series</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo 1 -->
+        <div class="portfolio-item group relative rounded-2xl overflow-hidden cursor-pointer card-hover" data-category="logo">
+          <div class="aspect-[4/3] overflow-hidden bg-[#1a1a24] flex items-center justify-center p-8">
+            <img src="http://static.photos/minimal/640x360/27" alt="Logo Design" class="w-full h-full object-cover rounded-lg group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+            <div>
+              <span class="text-xs text-vix-400 font-medium">Logo Design</span>
+              <h4 class="text-white font-space font-semibold text-lg mt-1">Tech Startup Identity</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 1 -->
+        <div class="portfolio-item group relative rounded-2xl overflow-hidden cursor-pointer card-hover" data-category="video">
+          <div class="aspect-[4/3] overflow-hidden relative">
+            <img src="http://static.photos/technology/640x360/45" alt="AI Video" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-vix-600/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                <i data-lucide="play" class="w-7 h-7 text-white ml-1"></i>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+            <div>
+              <span class="text-xs text-vix-400 font-medium">AI Video</span>
+              <h4 class="text-white font-space font-semibold text-lg mt-1">Futuristic Brand Reel</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graphic 2 -->
+        <div class="portfolio-item group relative rounded-2xl overflow-hidden cursor-pointer card-hover" data-category="graphic">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="http://static.photos/abstract/640x360/33" alt="Abstract Design" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+            <div>
+              <span class="text-xs text-vix-400 font-medium">Graphic Design</span>
+              <h4 class="text-white font-space font-semibold text-lg mt-1">Abstract Art Collection</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo 2 -->
+        <div class="portfolio-item group relative rounded-2xl overflow-hidden cursor-pointer card-hover" data-category="logo">
+          <div class="aspect-[4/3] overflow-hidden bg-[#1a1a24] flex items-center justify-center p-8">
+            <img src="http://static.photos/minimal/640x360/51" alt="Logo Design" class="w-full h-full object-cover rounded-lg group-hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+            <div>
+              <span class="text-xs text-vix-400 font-medium">Logo Design</span>
+              <h4 class="text-white font-space font-semibold text-lg mt-1">Luxury Brand Marks</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="portfolio-item group relative rounded-2xl overflow-hidden cursor-pointer card-hover" data-category="video">
+          <div class="aspect-[4/3] overflow-hidden relative">
+            <img src="http://static.photos/technology/640x360/78" alt="AI Video" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-vix-600/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                <i data-lucide="play" class="w-7 h-7 text-white ml-1"></i>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+            <div>
+              <span class="text-xs text-vix-400 font-medium">AI Video</span>
+              <h4 class="text-white font-space font-semibold text-lg mt-1">Motion Graphics Demo</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <section id="process" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-vix-400 font-semibold text-sm tracking-widest uppercase">How We Work</span>
+        <h2 class="text-4xl sm:text-5xl font-space font-bold text-white mt-3 mb-4">Our Creative Process</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">A streamlined approach that turns your vision into impactful visual experiences.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Step 1 -->
+        <div class="relative">
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-2xl bg-vix-600/20 flex items-center justify-center mx-auto mb-5 relative">
+              <span class="text-2xl font-space font-bold text-vix-400">01</span>
+              <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-vix-600 flex items-center justify-center">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-white"></i>
+              </div>
+            </div>
+            <h4 class="text-lg font-space font-semibold text-white mb-2">Discovery</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">We dive deep into your brand, goals, and audience to understand your unique vision.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative">
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-2xl bg-vix-600/20 flex items-center justify-center mx-auto mb-5 relative">
+              <span class="text-2xl font-space font-bold text-vix-400">02</span>
+              <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-vix-600 flex items-center justify-center">
+                <i data-lucide="pencil-ruler" class="w-3.5 h-3.5 text-white"></i>
+              </div>
+            </div>
+            <h4 class="text-lg font-space font-semibold text-white mb-2">Design</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">Our team crafts unique concepts and visuals tailored to your brand identity.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative">
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-2xl bg-vix-600/20 flex items-center justify-center mx-auto mb-5 relative">
+              <span class="text-2xl font-space font-bold text-vix-400">03</span>
+              <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-vix-600 flex items-center justify-center">
+                <i data-lucide="repeat" class="w-3.5 h-3.5 text-white"></i>
+              </div>
+            </div>
+            <h4 class="text-lg font-space font-semibold text-white mb-2">Refine</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">We iterate based on your feedback until every detail is perfect and aligned.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative">
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-2xl bg-vix-600/20 flex items-center justify-center mx-auto mb-5 relative">
+              <span class="text-2xl font-space font-bold text-vix-400">04</span>
+              <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-vix-600 flex items-center justify-center">
+                <i data-lucide="rocket" class="w-3.5 h-3.5 text-white"></i>
+              </div>
+            </div>
+            <h4 class="text-lg font-space font-semibold text-white mb-2">Launch</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">We deliver the final product and ensure you're ready to make an impact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-24 relative bg-[#0c0c14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-vix-400 font-semibold text-sm tracking-widest uppercase">Testimonials</span>
+        <h2 class="text-4xl sm:text-5xl font-space font-bold text-white mt-3 mb-4">What Clients Say</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-[#111118] rounded-2xl p-8 border border-white/5 card-hover">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 leading-relaxed mb-6">"Vix Visuals completely transformed our brand identity. The logo they designed perfectly captures our essence. Incredible attention to detail!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-vix-600/30 flex items-center justify-center font-bold text-vix-400">S</div>
+            <div>
+              <div class="text-white font-medium text-sm">Sarah Johnson</div>
+              <div class="text-gray-500 text-xs">CEO, Lumina Tech</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#111118] rounded-2xl p-8 border border-white/5 card-hover">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 leading-relaxed mb-6">"The AI-generated video they produced for our campaign was mind-blowing. Our engagement rates have never been higher. True artists!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-vix-600/30 flex items-center justify-center font-bold text-vix-400">M</div>
+            <div>
+              <div class="text-white font-medium text-sm">Marcus Chen</div>
+              <div class="text-gray-500 text-xs">Marketing Director, Apex Media</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#111118] rounded-2xl p-8 border border-white/5 card-hover">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 leading-relaxed mb-6">"Working with Vix was seamless. They understood our vision immediately and delivered beyond expectations. Highly recommended!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-vix-600/30 flex items-center justify-center font-bold text-vix-400">A</div>
+            <div>
+              <div class="text-white font-medium text-sm">Aisha Patel</div>
+              <div class="text-gray-500 text-xs">Founder, Bloom Studio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA SECTION -->
+  <section id="contact" class="py-24 relative">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-vix-600/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-vix-400 font-semibold text-sm tracking-widest uppercase">Let's Create</span>
+      <h2 class="text-4xl sm:text-5xl font-space font-bold text-white mt-3 mb-4">Ready to Bring Your <span class="gradient-text">Vision</span> to Life?</h2>
+      <p class="text-gray-400 text-lg max-w-xl mx-auto mb-10">Have a project in mind? Let's collaborate and create something extraordinary together. We're just a message away.</p>
+
+      <div class="bg-[#111118] rounded-3xl p-8 sm:p-12 border border-white/5 max-w-2xl mx-auto">
+        <form id="contactForm" class="space-y-5 text-left">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Name</label>
+              <input type="text" placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-vix-500 transition-all duration-300">
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Email</label>
+              <input type="email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-vix-500 transition-all duration-300">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Service Interested In</label>
+            <select class="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white focus:outline-none focus:border-vix-500 transition-all duration-300 appearance-none cursor-pointer">
+              <option value="" class="bg-[#111118]">Select a service...</option>
+              <option value="graphic" class="bg-[#111118]">Graphic Design</option>
+              <option value="logo" class="bg-[#111118]">Logo Design</option>
+              <option value="video" class="bg-[#111118]">AI Video Generation</option>
+              <option value="other" class="bg-[#111118]">Other / Multiple</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Message</label>
+            <textarea rows="4" placeholder="Tell us about your project..." class="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-vix-500 transition-all duration-300 resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full px-8 py-4 bg-vix-600 hover:bg-vix-500 text-white rounded-xl font-semibold text-lg transition-all duration-300 shadow-xl shadow-vix-700/20 hover:shadow-vix-500/40 hover:-translate-y-1">
+            Send Message
+            <i data-lucide="send" class="inline w-5 h-5 ml-2"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-vix-400 to-vix-700 flex items-center justify-center text-white font-bold text-lg font-space">
+            V
+          </div>
+          <span class="text-white font-space font-bold text-lg">
+            VIX <span class="text-vix-400">VISUALS</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i data-lucide="twitter" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <i data-lucide="youtube" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <p class="text-gray-500 text-sm">© 2025 Vix Visuals. Your Vision, Our Art.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
